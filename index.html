@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jianhao Wu</title>
-  <meta name="description" content="Jianhao Wu — research interests in humanoid robotics, reinforcement learning and robot navigation.">
+  <title>Jianhao Wu | 吴健豪</title>
+  <meta name="description" content="Jianhao Wu (吴健豪) · Embodied Intelligence · Computer Vision">
   <link rel="canonical" href="https://wujianhao6.github.io/">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2359519e'/%3E%3Cpath d='M6 11l8 18 6-13 6 13 8-18' fill='none' stroke='white' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
@@ -65,9 +65,10 @@
     main,footer {width:min(970px,calc(100% - 100px)); margin-inline:auto}
     .about {display:grid; grid-template-columns:minmax(0,1fr) clamp(222px,23vw,266px);
       align-items:center; gap:clamp(46px,7vw,100px);padding:clamp(55px,7vw,92px) 0 clamp(58px,6.3vw,86px)}
-    h1 {font-size:clamp(50px,5.35vw,72px);letter-spacing:-.045em}
-    .topics {color:var(--accent); font-size:clamp(17px,1.5vw,20px);margin-top:12px;font-weight:500}
-    .topics b {font-weight:normal;padding:0 .3em}
+    h1 {font-size:clamp(48px,5.35vw,72px);letter-spacing:-.045em;display:flex;align-items:baseline;gap:.29em;white-space:nowrap}
+    .chinese-name {font:400 clamp(24px,2.4vw,31px)/1.2 STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;letter-spacing:.05em}
+    .topics {color:var(--accent);font:500 18px/1.65 Lato,"Segoe UI",Arial,sans-serif;letter-spacing:0;margin-top:12px}
+    .topics span {white-space:nowrap}
     .bio {font-size:clamp(17px,1.33vw,18px);margin:24px 0;line-height:1.82;max-width:58ch}
     :root[lang="zh-CN"] .bio {line-height:2}
     .profile-link {width:fit-content;gap:9px;min-height:40px;color:var(--link);font-weight:600;font-size:16px}
@@ -77,10 +78,19 @@
     .portrait {margin:0; border-radius:28px;padding:10px;border:1px solid var(--edge);
       background:linear-gradient(135deg,var(--glass),var(--wash));
       box-shadow:0 18px 40px -9px var(--shade),0 3px 9px var(--shade),inset 0 0 0 1px var(--wash)}
-    .portrait img {display:block;width:100%;height:auto;aspect-ratio:4/5;
-      object-fit:cover;object-position:50% 16%;border-radius:19px;background:#364e72}
+    .portrait img {display:block;width:100%;height:auto;aspect-ratio:1/1;
+      object-fit:cover;object-position:50% 3%;border-radius:19px;background:#364e72}
     h2 {font-size:clamp(30px,3.15vw,41px);letter-spacing:-.027em;gap:16px}
     h2::after {content:"";height:4px;width:52px;border-radius:2px;background:linear-gradient(90deg,#816bc2,#d7a5ca)}
+    .schools {display:grid;gap:14px;margin:28px 0 clamp(56px,6vw,78px)}
+    .school {display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:start;
+      gap:20px;padding:22px 24px;background:var(--wash);border:1px solid var(--line);border-radius:16px}
+    .school img {display:block;width:54px;height:54px;border:1px solid #ac9bcf;border-radius:12px;background:white;
+      object-fit:contain;padding:8px;box-shadow:0 0 0 3px var(--shade)}
+    .school h3 {font-size:clamp(20px,1.8vw,23px);text-wrap:balance}
+    .school a:hover {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+    .school p {margin-top:5px;font-size:16px;color:var(--sub)}
+    .school .period {font-size:14px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
     .interests {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3.4vw,44px);
       margin-top:32px;border-top:1px solid var(--line);padding:32px 0 clamp(60px,8vw,104px)}
     article>svg {width:34px;height:34px;color:var(--accent);margin-bottom:16px}
@@ -91,6 +101,7 @@
     @media(max-width:850px) {
       main,footer {width:calc(100% - 76px)}
       .about {grid-template-columns:minmax(0,1fr) 208px;gap:34px}
+      .school {padding:18px}
       .interests {grid-template-columns:1fr;gap:26px;padding:26px 0 50px;margin-top:22px}
       article {display:grid;grid-template-columns:37px auto;column-gap:15px}
       article>svg {grid-row:1/3;margin:0}
@@ -104,9 +115,15 @@
       main,footer {width:calc(100% - 52px)}
       .about {display:flex;flex-direction:column-reverse;align-items:flex-start;gap:25px;padding:40px 0 48px}
       .portrait {width:clamp(150px,41vw,188px);padding:7px;border-radius:22px}
-      .portrait img {aspect-ratio:1/1;object-position:50% 10%;border-radius:16px}
-      h1 {font-size:clamp(43px,10vw,54px)}
-      .topics {font-size:17px;margin-top:8px}
+      .portrait img {border-radius:16px}
+      h1 {font-size:clamp(33px,10.2vw,54px)}
+      .chinese-name {font-size:clamp(20px,5.6vw,26px)}
+      .topics {font-size:clamp(14px,4.2vw,18px);margin-top:8px}
+      .schools {margin:22px 0 46px}
+      .school {grid-template-columns:44px minmax(0,1fr);padding:18px 16px;gap:6px 13px}
+      .school img {grid-row:1/3;width:44px;height:44px;padding:6px;border-radius:10px}
+      .school .period {grid-column:2}
+      .school p {font-size:15px;margin-top:4px}
       .bio {font-size:16.5px; margin:18px 0 12px;line-height:1.75}
       h2 {font-size:30px;gap:12px}
       h2::after {width:38px;height:3px}
@@ -115,7 +132,8 @@
       article p {font-size:15.5px}
       .tools {gap:0}
     }
-    @media(max-width:400px) {nav>a {display:none} .brand svg {width:27px}h2::after {width:26px} }
+    @media(max-width:482px) {nav>a[href="#research"] {display:none} .brand svg {width:27px}h2::after {width:26px} }
+    @media(max-width:360px) {nav>a[href="#education"] {display:none} .school {padding:12px;gap:10px} }
     @media(prefers-reduced-motion:reduce) {:root{scroll-behavior:auto}*{transition:none!important}}
     @media print {header,body::before,footer a {display:none}body {background:white;color:#151515}h1,h2,.profile-link,.topics,article p,footer {color:#151515}}
   </style>
@@ -133,6 +151,7 @@
     </a>
     <nav aria-label="Navigation">
       <a href="#about"><span lang="en">About</span><span lang="zh-CN">简介</span></a>
+      <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></a>
       <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究方向</span></a>
       <div class="tools">
         <button type="button" id="language" aria-label="切换到中文">中文</button>
@@ -146,9 +165,9 @@
   <main>
     <section id="about" class="about" aria-labelledby="name">
       <div>
-        <h1 id="name">Jianhao Wu</h1>
-        <p class="topics" lang="en">Embodied Intelligence <b>·</b> Computer Vision</p>
-        <p class="topics" lang="zh-CN">具身智能 <b>·</b> 计算机视觉</p>
+        <h1 id="name">Jianhao Wu <span class="chinese-name" lang="zh">吴健豪</span></h1>
+        <p class="topics" lang="en"><span>Embodied Intelligence</span> · <span>Computer Vision</span></p>
+        <p class="topics" lang="zh-CN"><span>具身智能</span> · <span>计算机视觉</span></p>
         <p class="bio" lang="en">I’m interested in how humanoid robots learn to move and navigate. I explore how reinforcement learning can help a robot turn, keep its balance, and adjust its steps as its surroundings change.</p>
         <p class="bio" lang="zh-CN">我关注人形机器人的运动控制与自主导航，尤其想了解机器人如何通过强化学习掌握转向、保持平衡，并根据周围环境的变化调整步伐。</p>
         <a class="profile-link" href="https://github.com/wujianhao6">
@@ -160,6 +179,27 @@
       <figure class="portrait">
         <img src="portrait.png" width="1024" height="1536" fetchpriority="high" alt="Jianhao Wu">
       </figure>
+    </section>
+    <section id="education" aria-labelledby="education-title">
+      <h2 id="education-title"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></h2>
+      <div class="schools">
+        <div class="school">
+          <img src="nbu.png" width="236" height="236" alt="">
+          <div>
+            <h3><a href="https://www.nbu.edu.cn/"><span lang="en">Ningbo University</span><span lang="zh-CN">宁波大学</span></a></h3>
+            <p><span lang="en">Master’s in Computer Science and Technology</span><span lang="zh-CN">计算机科学与技术 · 硕士</span></p>
+          </div>
+          <span class="period"><time datetime="2023">2023</time> – <time datetime="2026">2026</time></span>
+        </div>
+        <div class="school">
+          <img src="nbut.png" width="236" height="236" alt="">
+          <div>
+            <h3><a href="https://www.nbut.edu.cn/"><span lang="en">Ningbo University of Technology</span><span lang="zh-CN">宁波工程学院</span></a></h3>
+            <p><span lang="en">Bachelor’s in Computer Science and Technology</span><span lang="zh-CN">计算机科学与技术 · 本科</span></p>
+          </div>
+          <span class="period"><time datetime="2019">2019</time> – <time datetime="2023">2023</time></span>
+        </div>
+      </div>
     </section>
     <section id="research" aria-labelledby="research-title">
       <h2 id="research-title"><span lang="en">Research Interests</span><span lang="zh-CN">研究方向</span></h2>
@@ -212,5 +252,30 @@
     });
     updateControls();
   </script>
+  <!--
+  University emblem source: https://github.com/xioajiumi/Chinese_Universities/tree/e088fddc329a6f0148ca72fd3b4d0fe069f13e3a
+  The two emblems identify their respective institutions.
+  MIT License
+  
+  Copyright (c) 2022 xioajiumi
+  
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+  
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+  
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+  -->
 </body>
 </html>
