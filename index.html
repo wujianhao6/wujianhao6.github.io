@@ -148,6 +148,10 @@
     .advisors a {color:var(--link)}
     .internship .role {color:var(--ink)}
     .internship .wordmark {padding:4px}
+    .entry.honor {grid-template-columns:38px minmax(0,1fr) auto;align-items:center;gap:14px;padding-block:14px}
+    .honor-icon {display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);
+      border-radius:10px;color:var(--accent);background:var(--chip)}
+    .honor .award {font-size:15px;line-height:1.55;font-weight:600;color:var(--ink);margin:0;text-wrap:pretty}
     .interests {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;
       margin-top:24px;border-top:1px solid var(--line);padding:28px 0 64px}
     article>svg {width:34px;height:34px;color:var(--accent);margin-bottom:16px}
@@ -192,6 +196,8 @@
       .entry p {font-size:15px;margin-top:4px}
       .internship .summary {grid-column:1/-1;margin-top:6px}
       .internship .wordmark {padding:3px}
+      .entry.honor {grid-template-columns:38px minmax(0,1fr);gap:4px 12px}
+      .honor-icon {grid-row:1/3;align-self:start}
       .bio {font-size:16.5px; margin:18px 0 12px;line-height:1.75}
       h2 {font-size:30px;gap:12px}
       h2::after {width:38px;height:3px}
@@ -205,9 +211,9 @@
     }
     @media(max-width:540px) {nav>a[href="#research"] {display:none}}
     @media(max-width:482px) {.brand svg {width:27px}h2::after {width:26px} main,footer {width:calc(100% - 40px)}}
-    @media(max-width:430px) {.brand span {display:none} nav {gap:10px}}
+    @media(max-width:482px) {.brand span {display:none} nav {gap:10px}}
     @media(max-width:420px) {.profile-aside {width:min(294px,100%)} .portrait {max-width:100%}}
-    @media(max-width:360px) {nav {gap:7px;font-size:13px} .entry {padding:12px;gap:10px}}
+    @media(max-width:360px) {nav {gap:7px;font-size:13px} nav>a[href="#honors"] {display:none} .entry {padding:12px;gap:10px}}
     @media(max-width:310px) {nav>a[href="#education"] {display:none}}
     @media(prefers-reduced-motion:reduce) {:root{scroll-behavior:auto}*{transition:none!important}}
     @media print {header,body::before,footer a {display:none}body {background:white;color:#151515}h1,h2,.topics,article p,footer {color:#151515}}
@@ -228,6 +234,7 @@
       <a href="#about"><span lang="en">About</span><span lang="zh-CN">简介</span></a>
       <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></a>
       <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
+      <a href="#honors"><span lang="en">Honors</span><span lang="zh-CN">荣誉</span></a>
       <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究方向</span></a>
       <div class="tools">
         <button type="button" id="language" aria-label="切换到中文">中文</button>
@@ -307,12 +314,8 @@
               <span lang="zh-CN">研究方向：ACM 算法设计、数学建模与机器学习。</span>
             </p>
             <p class="research-line">
-              <span lang="en">Relevant Courses: Advanced Mathematics, Linear Algebra, Probability Theory, and core CS courses, including Data Structures, Operating Systems, Principles of Computer Organization, and Computer Networks.</span>
-              <span lang="zh-CN">相关课程：高等数学、线性代数、概率论，以及数据结构、操作系统、计算机组成原理和计算机网络等计算机核心课程。</span>
-            </p>
-            <p class="research-line">
-              <span lang="en">Ranked first in both rounds of the entrance exam for the academic master’s program.</span>
-              <span lang="zh-CN">学术型硕士研究生招生考试初试、复试均排名第一。</span>
+              <span lang="en">Relevant Courses: Advanced Mathematics, Linear Algebra, Probability Theory, and core CS courses, including Data Structures, Operating Systems, Principles of Computer Organization, and Computer Networks. Went on to rank first in both rounds of the academic master’s entrance exam.</span>
+              <span lang="zh-CN">相关课程：高等数学、线性代数、概率论，以及数据结构、操作系统、计算机组成原理和计算机网络等计算机核心课程。随后在学术型硕士研究生招生考试中，初试和复试均排名第一。</span>
             </p>
           </div>
           <span class="period"><time datetime="2019">2019</time> – <time datetime="2023">2023</time></span>
@@ -380,6 +383,25 @@
               <span lang="en">Advisor: </span><span lang="zh-CN">导师：</span><span class="advisor">Dr. <a href="https://nimtecv.github.io/people/">Jiangjian Xiao</a></span>
             </span>
           </p>
+        </div>
+      </div>
+    </section>
+    <section id="honors" aria-labelledby="honors-title">
+      <h2 id="honors-title"><span lang="en">Honors</span><span lang="zh-CN">荣誉奖项</span></h2>
+      <div class="entries">
+        <div class="entry honor">
+          <span class="honor-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+              <circle cx="12" cy="8.5" r="6.3"/>
+              <path d="m8 13.5-2 8 6-3 6 3-2-8"/>
+              <path d="m12 4.6 1.1 2.5 2.7.3-2 1.8.6 2.7-2.4-1.4-2.4 1.4.6-2.7-2-1.8 2.7-.3Z" fill="currentColor" stroke="none"/>
+            </svg>
+          </span>
+          <p class="award">
+            <span lang="en">3rd Prize, Gripper Track, the third X Square–Tsinghua Embodied AI Challenge</span>
+            <span lang="zh-CN">第三届 X Square–清华具身智能挑战赛夹爪赛道三等奖</span>
+          </p>
+          <time class="period" datetime="2026">2026</time>
         </div>
       </div>
     </section>
