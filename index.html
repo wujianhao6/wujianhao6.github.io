@@ -6,6 +6,8 @@
   <title>Jianhao Wu | 吴健豪</title>
   <meta name="description" content="Jianhao Wu (吴健豪) · Embodied Intelligence · Computer Vision">
   <link rel="canonical" href="https://wujianhao6.github.io/">
+  <link rel="preload" href="display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="name-zh.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2359519e'/%3E%3Cpath d='M6 11l8 18 6-13 6 13 8-18' fill='none' stroke='white' stroke-width='3.2' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>
     try {
@@ -15,15 +17,20 @@
     } catch {}
   </script>
   <style>
+    /* Web font subsets of Playfair Display, Ma Shan Zheng and Lato. See font-licenses.txt. */
+    @font-face {font-family:"JW Display";font-weight:700;font-style:normal;font-display:swap;src:url("display.woff2") format("woff2")}
+    @font-face {font-family:"JW Calligraphy";font-weight:400;font-style:normal;font-display:swap;src:url("name-zh.woff2") format("woff2");unicode-range:U+5434,U+5065,U+8C6A}
+    @font-face {font-family:"JW Text";font-weight:400;font-style:normal;font-display:swap;src:url("body.woff2") format("woff2")}
+    @font-face {font-family:"JW Text";font-weight:700;font-style:normal;font-display:swap;src:url("body-bold.woff2") format("woff2")}
     :root {
       color-scheme: light;
-      --paper: #fcfaf7; --ink: #222133; --sub: #5d5b71; --accent: #5f499e;
-      --link: #574194; --line: #32265c22; --dots: #72629916;
+      --paper: #faf8f4; --ink: #28242c; --sub: #635e6f; --accent: #7651a3;
+      --link: #654494; --line: #47365c22; --dots: #72629914;
       --glass: #fffdf9ba; --edge: #ffffffdb; --shade: #47366915;
       --lilac:#e8e3fa; --sky:#dce9fa; --peach:#fae9e0;
       --chip: #f2eef9; --wash: #ffffff66;
-      --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --serif: "JW Display", Georgia, "Times New Roman", "Songti SC", SimSun, serif;
+      font-family: "JW Text", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
       scroll-behavior:smooth; scroll-padding-top:105px;
     }
     :root[data-theme="dark"] {
@@ -50,7 +57,7 @@
     svg {display:block; flex-shrink:0}
     h1,h2,h3,p {margin:0}
     h1,h2 {font-family:var(--serif);line-height:1.12;color:var(--accent)}
-    header {position:sticky;top:16px;z-index:2;margin:20px auto 0; width:min(1080px,calc(100% - 54px));
+    header {position:sticky;top:16px;z-index:2;margin:18px auto 0; width:min(928px,calc(100% - 48px));
       padding:10px 15px 10px 24px; display:flex;align-items:center;justify-content:space-between;
       background:var(--glass);border:1px solid var(--edge);border-radius:44px;
       backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 6px 24px var(--shade),inset 0 0 0 1px var(--wash)}
@@ -62,67 +69,88 @@
     .tools button {height:40px;min-width:40px;justify-content:center;border-radius:24px;transition:background-color .18s}
     .tools button:hover,#theme {background:var(--chip);color:var(--accent)}
     #language {font-size:14px; font-weight:500}
-    main,footer {width:min(970px,calc(100% - 100px)); margin-inline:auto}
-    .about {display:grid; grid-template-columns:minmax(0,1fr) clamp(222px,23vw,266px);
-      align-items:center; gap:clamp(46px,7vw,100px);padding:clamp(55px,7vw,92px) 0 clamp(58px,6.3vw,86px)}
-    h1 {font-size:clamp(48px,5.35vw,72px);letter-spacing:-.045em;display:flex;align-items:baseline;gap:.29em;white-space:nowrap}
-    .chinese-name {font:400 clamp(24px,2.4vw,31px)/1.2 STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;letter-spacing:.05em}
-    .topics {color:var(--accent);font:500 18px/1.65 Lato,"Segoe UI",Arial,sans-serif;letter-spacing:0;margin-top:12px}
+    main,footer {width:min(852px,calc(100% - 72px)); margin-inline:auto}
+    .about {display:grid;grid-template-columns:minmax(0,1fr) 268px;
+      align-items:start;gap:48px;padding:72px 0 56px}
+    h1 {font-size:46px;line-height:1.15;letter-spacing:-.015em;display:flex;align-items:baseline;gap:18px;white-space:nowrap}
+    .chinese-name {font:400 28px/1.15 "JW Calligraphy",STKaiti,KaiTi,"Kaiti SC","Songti SC",serif;letter-spacing:0}
+    .topics {color:var(--accent);font-size:18px;line-height:1.65;font-weight:500;letter-spacing:0;margin-top:10px}
     .topics span {white-space:nowrap}
-    .bio {font-size:clamp(17px,1.33vw,18px);margin:24px 0;line-height:1.82;max-width:58ch}
+    .bio {font-size:17px;margin:22px 0 18px;line-height:1.65;max-width:62ch;color:var(--sub)}
     :root[lang="zh-CN"] .bio {line-height:2}
     .profile-link {width:fit-content;gap:9px;min-height:40px;color:var(--link);font-weight:600;font-size:16px}
     .profile-link:hover span {text-decoration:underline;text-underline-offset:5px}
     .profile-link .arrow {transition:transform .18s}
     .profile-link:hover .arrow {transform:translate(2px,-2px)}
-    .portrait {margin:0; border-radius:28px;padding:10px;border:1px solid var(--edge);
+    .profile-aside {margin-top:-14px;min-width:0}
+    .portrait {margin:0; border-radius:30px;padding:11px;border:1px solid var(--edge);
       background:linear-gradient(135deg,var(--glass),var(--wash));
       box-shadow:0 18px 40px -9px var(--shade),0 3px 9px var(--shade),inset 0 0 0 1px var(--wash)}
     .portrait img {display:block;width:100%;height:auto;aspect-ratio:1/1;
       object-fit:cover;object-position:50% 3%;border-radius:19px;background:#364e72}
-    h2 {font-size:clamp(30px,3.15vw,41px);letter-spacing:-.027em;gap:16px}
+    .contacts {display:flex;align-items:center;justify-content:space-evenly;gap:10px;margin-top:10px;color:var(--sub)}
+    .contacts a {display:inline-flex;align-items:center;gap:8px;font-size:15px;line-height:1.6;min-height:40px}
+    .contacts a:hover,.contacts a:focus-visible {color:var(--accent)}
+    .contacts svg {height:18px;width:18px;fill:currentColor}
+    .contacts .wechat-icon {width:21px;height:21px}
+    dialog {padding:0;border:none;border-radius:20px;max-width:calc(100vw - 32px);width:350px;
+      color:#25232e;background:white;box-shadow:0 20px 80px #11112645;overflow:auto;max-height:92dvh}
+    dialog::backdrop {background:rgb(20 16 33 / 56%);backdrop-filter:blur(4px)}
+    .dialog-bar {display:flex;align-items:center;justify-content:space-between;padding:10px 12px 0 21px}
+    .dialog-bar strong {font-size:18px}
+    #close-qr {width:38px;height:38px;border-radius:50%;background:#f3eff8;display:grid;place-items:center;color:#594478}
+    #close-qr:hover {background:#e8dff4}
+    dialog img {display:block;width:100%;height:auto}
+    :root:has(dialog[open]) {overflow:hidden}
+    h2 {font-size:30px;letter-spacing:-.01em;gap:12px;line-height:1.36}
     h2::after {content:"";height:4px;width:52px;border-radius:2px;background:linear-gradient(90deg,#816bc2,#d7a5ca)}
-    .schools {display:grid;gap:14px;margin:28px 0 clamp(56px,6vw,78px)}
+    .schools {display:grid;gap:14px;margin:24px 0 56px}
     .school {display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:start;
       gap:20px;padding:22px 24px;background:var(--wash);border:1px solid var(--line);border-radius:16px}
     .school img {display:block;width:54px;height:54px;border:1px solid #ac9bcf;border-radius:12px;background:white;
       object-fit:contain;padding:8px;box-shadow:0 0 0 3px var(--shade)}
-    .school h3 {font-size:clamp(20px,1.8vw,23px);text-wrap:balance}
+    .school h3 {font-size:22px;text-wrap:balance}
     .school a:hover {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
     .school p {margin-top:5px;font-size:16px;color:var(--sub)}
     .school .period {font-size:14px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .interests {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(22px,3.4vw,44px);
-      margin-top:32px;border-top:1px solid var(--line);padding:32px 0 clamp(60px,8vw,104px)}
+    .interests {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;
+      margin-top:24px;border-top:1px solid var(--line);padding:28px 0 64px}
     article>svg {width:34px;height:34px;color:var(--accent);margin-bottom:16px}
-    h3 {font-family:var(--serif);font-size:clamp(21px,1.9vw,25px);letter-spacing:-.02em;line-height:1.25}
+    h3 {font-family:var(--serif);font-size:20px;letter-spacing:-.01em;line-height:1.3}
     article p {margin-top:10px;color:var(--sub);line-height:1.72;font-size:16px;text-wrap:pretty}
     footer {border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:22px 0 36px;font-size:14px;color:var(--sub)}
     footer a {gap:6px}
-    @media(max-width:850px) {
-      main,footer {width:calc(100% - 76px)}
-      .about {grid-template-columns:minmax(0,1fr) 208px;gap:34px}
+    @media(max-width:920px) {
+      main,footer {width:min(852px,calc(100% - 64px))}
+      .about {grid-template-columns:minmax(0,1fr) 240px;gap:32px;padding:56px 0 48px}
+      .profile-aside {margin-top:-8px}
       .school {padding:18px}
       .interests {grid-template-columns:1fr;gap:26px;padding:26px 0 50px;margin-top:22px}
       article {display:grid;grid-template-columns:37px auto;column-gap:15px}
       article>svg {grid-row:1/3;margin:0}
       article p {margin-top:5px}
     }
-    @media(max-width:680px) {
+    @media(max-width:759px) {
       header {top:10px; margin-top:12px;width:calc(100% - 30px);padding:7px 9px 7px 16px}
       .brand {gap:7px;font-size:16px}
       nav {gap:12px}
       nav a[href="#about"] {display:none}
-      main,footer {width:calc(100% - 52px)}
-      .about {display:flex;flex-direction:column-reverse;align-items:flex-start;gap:25px;padding:40px 0 48px}
-      .portrait {width:clamp(150px,41vw,188px);padding:7px;border-radius:22px}
+      main,footer {width:min(580px,calc(100% - 48px))}
+      .about {display:flex;flex-direction:column-reverse;align-items:center;gap:22px;padding:37px 0 44px}
+      .about>div {width:100%}
+      .profile-aside {margin:0;width:clamp(208px,39vw,230px)}
+      .portrait {width:100%;padding:8px;border-radius:24px}
+      .contacts {margin-top:6px}
       .portrait img {border-radius:16px}
-      h1 {font-size:clamp(33px,10.2vw,54px)}
-      .chinese-name {font-size:clamp(20px,5.6vw,26px)}
-      .topics {font-size:clamp(14px,4.2vw,18px);margin-top:8px}
+      h1 {font-size:clamp(28px,8.6vw,38px);gap:12px;justify-content:center}
+      .chinese-name {font-size:clamp(20px,5.8vw,25px)}
+      .topics {font-size:clamp(14px,4.15vw,18px);margin-top:8px;text-align:center}
+      .profile-link {margin-inline:auto}
       .schools {margin:22px 0 46px}
       .school {grid-template-columns:44px minmax(0,1fr);padding:18px 16px;gap:6px 13px}
       .school img {grid-row:1/3;width:44px;height:44px;padding:6px;border-radius:10px}
       .school .period {grid-column:2}
+      .school h3 {font-size:20px}
       .school p {font-size:15px;margin-top:4px}
       .bio {font-size:16.5px; margin:18px 0 12px;line-height:1.75}
       h2 {font-size:30px;gap:12px}
@@ -132,7 +160,7 @@
       article p {font-size:15.5px}
       .tools {gap:0}
     }
-    @media(max-width:482px) {nav>a[href="#research"] {display:none} .brand svg {width:27px}h2::after {width:26px} }
+    @media(max-width:482px) {nav>a[href="#research"] {display:none} .brand svg {width:27px}h2::after {width:26px} main,footer {width:calc(100% - 40px)}}
     @media(max-width:360px) {nav>a[href="#education"] {display:none} .school {padding:12px;gap:10px} }
     @media(prefers-reduced-motion:reduce) {:root{scroll-behavior:auto}*{transition:none!important}}
     @media print {header,body::before,footer a {display:none}body {background:white;color:#151515}h1,h2,.profile-link,.topics,article p,footer {color:#151515}}
@@ -176,9 +204,24 @@
           <svg class="arrow" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
         </a>
       </div>
-      <figure class="portrait">
-        <img src="portrait.png" width="1024" height="1536" fetchpriority="high" alt="Jianhao Wu">
-      </figure>
+      <aside class="profile-aside">
+        <figure class="portrait">
+          <img src="portrait.png" width="1024" height="1536" fetchpriority="high" alt="Jianhao Wu 吴健豪">
+        </figure>
+        <div class="contacts">
+          <a href="mailto:3305604379@qq.com" title="3305604379@qq.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.8 4h16.4a2.2 2.2 0 0 1 2.1 1.57L12 12.68 1.7 5.57A2.2 2.2 0 0 1 3.8 4Zm-2.2 3.7 9.87 6.79a.94.94 0 0 0 1.06 0L22.4 7.7v10.1a2.2 2.2 0 0 1-2.2 2.2H3.8a2.2 2.2 0 0 1-2.2-2.2Z"/></svg>
+            <span lang="en">Email</span><span lang="zh-CN">邮箱</span>
+          </a>
+          <a href="wechat.jpg" id="wechat-link" aria-haspopup="dialog" aria-controls="wechat-dialog">
+            <svg class="wechat-icon" viewBox="0 0 32 28" aria-hidden="true">
+              <path fill-rule="evenodd" d="M12 1C5.8 1 1 5.1 1 10.2c0 2.9 1.6 5.5 4.1 7.2L4 21.2l4.6-2.3c1.1.3 2.2.5 3.4.5h.3a8.1 8.1 0 0 1-.3-2.2c0-5 4.8-9.1 10.7-9.1C21.5 4 17.2 1 12 1Zm-3.8 5.6a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Zm7.4 0a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9Z"/>
+              <path fill-rule="evenodd" d="M22.3 9.7c-5 0-9 3.4-9 7.6s4 7.6 9 7.6c1 0 2-.1 2.9-.4l3.8 2-.9-3.3c2-1.4 3.2-3.5 3.2-5.9 0-4.2-4-7.6-9-7.6ZM19.2 14a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Zm6.1 0a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5Z"/>
+            </svg>
+            <span lang="en">WeChat</span><span lang="zh-CN">微信</span>
+          </a>
+        </div>
+      </aside>
     </section>
     <section id="education" aria-labelledby="education-title">
       <h2 id="education-title"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></h2>
@@ -229,16 +272,41 @@
     <span>© 2026 Jianhao Wu</span>
     <a href="#about"><span lang="en">Back to top</span><span lang="zh-CN">返回顶部</span> ↑</a>
   </footer>
+  <dialog id="wechat-dialog" aria-labelledby="wechat-heading">
+    <div class="dialog-bar">
+      <strong id="wechat-heading"><span lang="en">WeChat</span><span lang="zh-CN">微信</span></strong>
+      <button id="close-qr" type="button" aria-label="Close" autofocus>
+        <svg width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m5 5 10 10M5 15 15 5"/></svg>
+      </button>
+    </div>
+    <img id="wechat-code" src="wechat.jpg" width="888" height="1131" loading="lazy" alt="Scan with WeChat to add Jianhao Wu">
+  </dialog>
   <script>
     const html = document.documentElement;
     const language = document.getElementById('language');
     const theme = document.getElementById('theme');
+    const qrDialog = document.getElementById('wechat-dialog');
+    const closeQR = document.getElementById('close-qr');
+    const qrImage = document.getElementById('wechat-code');
+    document.getElementById('wechat-link').addEventListener('click', event => {
+      if (!qrDialog.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      qrDialog.showModal();
+    });
+    closeQR.addEventListener('click', () => qrDialog.close());
+    qrDialog.addEventListener('click', event => {
+      if (event.target !== qrDialog) return;
+      const rect = qrDialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) qrDialog.close();
+    });
     function updateControls() {
       const zh = html.lang === 'zh-CN';
       language.textContent = zh ? 'EN' : '中文';
       language.setAttribute('aria-label', zh ? 'Switch to English' : '切换到中文');
       theme.setAttribute('aria-label', zh ? '深色模式' : 'Dark mode');
       theme.setAttribute('aria-pressed', String(html.dataset.theme === 'dark'));
+      closeQR.setAttribute('aria-label', zh ? '关闭' : 'Close');
+      qrImage.alt = zh ? '用微信扫描二维码添加吴健豪' : 'Scan with WeChat to add Jianhao Wu';
     }
     language.addEventListener('click', () => {
       html.lang = html.lang === 'en' ? 'zh-CN' : 'en';
