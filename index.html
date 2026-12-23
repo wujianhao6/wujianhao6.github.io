@@ -148,7 +148,8 @@
     .internship {row-gap:8px;break-inside:avoid}
     .internship .summary {grid-column:2/-1;margin-top:0;line-height:1.7}
     .internship .advisors {display:block;margin-top:4px;text-wrap:balance}
-    .advisors a {color:var(--link);white-space:nowrap;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+    .advisors .advisor {white-space:nowrap}
+    .advisors a {color:var(--link)}
     .internship .role {color:var(--ink)}
     .internship .wordmark {padding:4px}
     .interests {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;
@@ -324,7 +325,7 @@
             <span lang="en">Researched end-to-end BEV visual localization and proposed the first temporal fusion framework to address its failure modes in dynamic scenes. Submitted the resulting paper to <span title="IEEE Transactions on Intelligent Transportation Systems">IEEE T-ITS</span>.</span>
             <span lang="zh-CN">负责端到端 BEV 视觉定位算法的前沿技术研究，针对动态场景下的失效模式首次提出时序信息融合框架。相关成果已投稿至 <span title="IEEE Transactions on Intelligent Transportation Systems">IEEE T-ITS</span>。</span>
             <span class="advisors">
-              <span lang="en">Advisors: </span><span lang="zh-CN">导师：</span><a href="https://erkang.github.io/">Dr. Erkang Cheng</a><span lang="en"> and </span><span lang="zh-CN">、</span><a href="https://haibinling.github.io/">Prof. Haibin Ling</a>
+              <span lang="en">Advisors: </span><span lang="zh-CN">导师：</span><span class="advisor">Dr. <a href="https://erkang.github.io/">Erkang Cheng</a></span><span lang="en"> and </span><span lang="zh-CN">、</span><span class="advisor">Prof. <a href="https://haibinling.github.io/">Haibin Ling</a></span>
             </span>
           </p>
         </div>
@@ -341,6 +342,9 @@
           <p class="summary">
             <span lang="en">Contributed to the development of a real-time SLAM system that fuses visual observations with IMU data.</span>
             <span lang="zh-CN">参与基于视觉与 IMU 融合的实时定位与建图（SLAM）系统研发。</span>
+            <span class="advisors">
+              <span lang="en">Advisor: </span><span lang="zh-CN">导师：</span><span class="advisor">Dr. <a href="https://nimtecv.github.io/people/">Jiangjian Xiao</a></span>
+            </span>
           </p>
         </div>
       </div>
