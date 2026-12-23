@@ -135,16 +135,20 @@
     :root:has(dialog[open]) {overflow:hidden}
     h2 {font-size:30px;letter-spacing:-.01em;gap:12px;line-height:1.36}
     h2::after {content:"";height:4px;width:52px;border-radius:2px;background:linear-gradient(90deg,#816bc2,#d7a5ca)}
-    .schools {display:grid;gap:14px;margin:24px 0 56px}
-    .school {display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:start;
+    .entries {display:grid;gap:14px;margin:24px 0 56px}
+    .entry {display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:start;
       gap:20px;padding:22px 24px;background:var(--wash);border:1px solid var(--line);border-radius:16px}
-    .school img {display:block;width:54px;height:54px;border:1px solid #ac9bcf;border-radius:12px;background:white;
+    .entry img {display:block;width:54px;height:54px;border:1px solid #ac9bcf;border-radius:12px;background:white;
       object-fit:contain;padding:8px;box-shadow:0 0 0 3px var(--shade)}
-    .school h3 {font-size:22px;text-wrap:balance}
-    .school a:hover {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
-    .school p {margin-top:5px;font-size:16px;color:var(--sub)}
-    .school .research-line {font-size:15px;line-height:1.6;text-wrap:pretty}
-    .school .period {font-size:14px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .entry h3 {font-size:22px;text-wrap:balance}
+    .entry a:hover {text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+    .entry p {margin-top:5px;font-size:16px;color:var(--sub)}
+    .entry .research-line,.entry .summary {font-size:15px;line-height:1.6;text-wrap:pretty}
+    .entry .period {font-size:14px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .internship {row-gap:8px;break-inside:avoid}
+    .internship .summary {grid-column:2/-1;margin-top:0;line-height:1.7}
+    .internship .role {color:var(--ink)}
+    .internship .wordmark {padding:4px}
     .interests {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;
       margin-top:24px;border-top:1px solid var(--line);padding:28px 0 64px}
     article>svg {width:34px;height:34px;color:var(--accent);margin-bottom:16px}
@@ -157,7 +161,7 @@
     }
     @media(max-width:920px) {
       main,footer {width:min(852px,calc(100% - 64px))}
-      .school {padding:18px}
+      .entry {padding:18px}
       .interests {grid-template-columns:1fr;gap:26px;padding:26px 0 50px;margin-top:22px}
       article {display:grid;grid-template-columns:37px auto;column-gap:15px}
       article>svg {grid-row:1/3;margin:0}
@@ -178,12 +182,14 @@
       .chinese-name {font-size:clamp(20px,5.8vw,25px)}
       .topics {font-size:clamp(14px,4.15vw,18px);margin-top:8px;text-align:center}
       .profile-link {margin-inline:auto}
-      .schools {margin:22px 0 46px}
-      .school {grid-template-columns:44px minmax(0,1fr);padding:18px 16px;gap:6px 13px}
-      .school img {grid-row:1/3;width:44px;height:44px;padding:6px;border-radius:10px}
-      .school .period {grid-column:2}
-      .school h3 {font-size:20px}
-      .school p {font-size:15px;margin-top:4px}
+      .entries {margin:22px 0 46px}
+      .entry {grid-template-columns:44px minmax(0,1fr);padding:18px 16px;gap:6px 13px}
+      .entry img {grid-row:1/3;width:44px;height:44px;padding:6px;border-radius:10px}
+      .entry .period {grid-column:2}
+      .entry h3 {font-size:20px}
+      .entry p {font-size:15px;margin-top:4px}
+      .internship .summary {grid-column:1/-1;margin-top:6px}
+      .internship .wordmark {padding:3px}
       .bio {font-size:16.5px; margin:18px 0 12px;line-height:1.75}
       h2 {font-size:30px;gap:12px}
       h2::after {width:38px;height:3px}
@@ -196,27 +202,31 @@
       .profile-aside {width:180px}
       .portrait {--corner:26px;--rim:8px}
     }
-    @media(max-width:482px) {nav>a[href="#research"] {display:none} .brand svg {width:27px}h2::after {width:26px} main,footer {width:calc(100% - 40px)}}
+    @media(max-width:540px) {nav>a[href="#research"] {display:none}}
+    @media(max-width:482px) {.brand svg {width:27px}h2::after {width:26px} main,footer {width:calc(100% - 40px)}}
+    @media(max-width:430px) {.brand span {display:none} nav {gap:10px}}
     @media(max-width:420px) {.profile-aside {width:min(294px,100%)}}
-    @media(max-width:360px) {nav>a[href="#education"] {display:none} .school {padding:12px;gap:10px} }
+    @media(max-width:360px) {nav {gap:7px;font-size:13px} .entry {padding:12px;gap:10px}}
+    @media(max-width:310px) {nav>a[href="#education"] {display:none}}
     @media(prefers-reduced-motion:reduce) {:root{scroll-behavior:auto}*{transition:none!important}}
     @media print {header,body::before,footer a {display:none}body {background:white;color:#151515}h1,h2,.profile-link,.topics,article p,footer {color:#151515}}
   </style>
 </head>
 <body>
   <header>
-    <a class="brand" href="#about">
+    <a class="brand" href="#about" aria-label="Jianhao Wu">
       <svg width="33" height="33" viewBox="0 0 40 40" aria-hidden="true">
         <path fill="#8676c7" d="M2 9l18 7L38 4 26 33l-7-8-7 9z"/>
         <path fill="#514196" d="M2 9l17 16-7 9zM19 25l19-21-12 29z"/>
         <path fill="#b6b5ee" d="M2 9l18 7L38 4 19 25z"/>
         <path fill="#dfe7ff" d="M19 25l1-9L38 4z"/>
       </svg>
-      Jianhao Wu
+      <span>Jianhao Wu</span>
     </a>
     <nav aria-label="Navigation">
       <a href="#about"><span lang="en">About</span><span lang="zh-CN">简介</span></a>
       <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></a>
+      <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
       <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究方向</span></a>
       <div class="tools">
         <button type="button" id="language" aria-label="切换到中文">中文</button>
@@ -264,8 +274,8 @@
     </section>
     <section id="education" aria-labelledby="education-title">
       <h2 id="education-title"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></h2>
-      <div class="schools">
-        <div class="school">
+      <div class="entries">
+        <div class="entry">
           <img src="nbu.png" width="236" height="236" alt="">
           <div>
             <h3><a href="https://www.nbu.edu.cn/"><span lang="en">Ningbo University</span><span lang="zh-CN">宁波大学</span></a></h3>
@@ -273,7 +283,7 @@
           </div>
           <span class="period"><time datetime="2023">2023</time> – <time datetime="2026">2026</time></span>
         </div>
-        <div class="school">
+        <div class="entry">
           <img src="nbut.png" width="236" height="236" alt="">
           <div>
             <h3><a href="https://www.nbut.edu.cn/"><span lang="en">Ningbo University of Technology</span><span lang="zh-CN">宁波工程学院</span></a></h3>
@@ -284,6 +294,41 @@
             </p>
           </div>
           <span class="period"><time datetime="2019">2019</time> – <time datetime="2023">2023</time></span>
+        </div>
+      </div>
+    </section>
+    <section id="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></h2>
+      <div class="entries">
+        <div class="entry internship">
+          <img class="wordmark" src="nullmax.png" width="320" height="120" alt="">
+          <div>
+            <h3><a href="https://www.nullmax.ai/"><span lang="en">Nullmax</span><span lang="zh-CN">上海纽劢科技有限公司（Nullmax）</span></a></h3>
+            <p class="role"><span lang="en">Perception Algorithm Intern</span><span lang="zh-CN">感知算法实习生</span></p>
+          </div>
+          <span class="period">
+            <time datetime="2025-09"><span lang="en">Sep 2025</span><span lang="zh-CN">2025 年 9 月</span></time> –
+            <time datetime="2026-03"><span lang="en">Mar 2026</span><span lang="zh-CN">2026 年 3 月</span></time>
+          </span>
+          <p class="summary">
+            <span lang="en">I reproduced BEV-Locator and benchmarked it on nuScenes. For joint localization and mapping with RTMap, I fused features across frames and used pose constraints to smooth vehicle trajectories in dynamic scenes.</span>
+            <span lang="zh-CN">复现 BEV-Locator 并在 nuScenes 上评测其定位性能。在 RTMap 联合定位与建图框架中，融合多帧特征并引入帧间位姿约束，让动态场景下的车辆轨迹更平滑。</span>
+          </p>
+        </div>
+        <div class="entry internship">
+          <img src="nimte.png" width="400" height="400" alt="">
+          <div>
+            <h3><a href="https://www.nimte.ac.cn/"><span lang="en" title="Ningbo Institute of Materials Technology &amp; Engineering, Chinese Academy of Sciences">NIMTE, Chinese Academy of Sciences</span><span lang="zh-CN">中国科学院宁波材料技术与工程研究所</span></a></h3>
+            <p class="role"><span lang="en">Visual SLAM Algorithm Intern</span><span lang="zh-CN">视觉 SLAM 算法实习生</span></p>
+          </div>
+          <span class="period">
+            <time datetime="2023-01"><span lang="en">Jan 2023</span><span lang="zh-CN">2023 年 1 月</span></time> –
+            <time datetime="2023-04"><span lang="en">Apr 2023</span><span lang="zh-CN">2023 年 4 月</span></time>
+          </span>
+          <p class="summary">
+            <span lang="en">I calibrated and synchronized a RealSense camera and an Xsens IMU for real-time visual-inertial SLAM. I deployed the system on NVIDIA Jetson and tested it in doorways and narrow corridors.</span>
+            <span lang="zh-CN">为实时视觉惯性 SLAM 系统完成 RealSense 相机与 Xsens IMU 的联合标定和时间同步。将系统部署到 NVIDIA Jetson，在穿门和通过狭窄通道时测试定位稳定性。</span>
+          </p>
         </div>
       </div>
     </section>
@@ -364,6 +409,7 @@
     updateControls();
   </script>
   <!--
+  Organization logos from https://www.nullmax.ai/logo.png and https://www.nimte.ac.cn/images/v3.favicon.png
   University emblem source: https://github.com/xioajiumi/Chinese_Universities/tree/e088fddc329a6f0148ca72fd3b4d0fe069f13e3a
   The two emblems identify their respective institutions.
   MIT License
