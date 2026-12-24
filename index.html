@@ -142,7 +142,9 @@
     .entry p {margin-top:5px;font-size:16px;color:var(--sub)}
     .entry .research-line,.entry .summary {font-size:15px;line-height:1.6;text-wrap:pretty}
     .entry .period {font-size:14px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .entry.paper {grid-template-columns:190px minmax(0,1fr);align-items:center;gap:22px;padding:16px;
+    #publications .entries {margin-top:18px;gap:12px}
+    .entry.paper {grid-template-columns:clamp(170px,calc(100% - 550px),264px) minmax(0,1fr);
+      align-items:center;gap:18px;padding:13px 17px;
       break-inside:avoid;border-color:color-mix(in srgb,var(--accent) 32%,var(--line));
       background:linear-gradient(110deg,color-mix(in srgb,var(--chip) 90%,var(--wash)),var(--wash));
       box-shadow:inset 3px 0 color-mix(in srgb,var(--accent) 60%,transparent),0 3px 14px var(--shade)}
@@ -150,21 +152,22 @@
       box-shadow:0 2px 8px var(--shade);padding:4px;transition:transform .25s ease}
     .paper-figure img {display:block;width:100%;height:auto;object-fit:contain}
     .paper-figure:is(:hover,:focus-visible) {transform:scale(1.025)}
-    .paper-info h3 {overflow-wrap:anywhere;text-wrap:pretty}
-    .paper .authors {margin:10px 0 12px;font-size:17px;line-height:1.7}
+    .paper-info {min-width:0;--muted:#716878}
+    :root[data-theme=dark] .paper-info {--muted:var(--sub)}
+    .paper-info h3 {font-family:var(--serif);font-weight:700;letter-spacing:normal;
+      text-wrap:wrap;line-height:1.3;overflow-wrap:break-word}
+    .paper .authors {margin:5px 0 2px;font-size:17px;line-height:1.45;color:var(--muted)}
     .authors strong {color:var(--ink);white-space:nowrap}
-    .paper-link {display:inline-flex;align-items:center;gap:6px;min-height:30px;
-      font-size:15.5px;line-height:1.6;font-weight:600;color:var(--sub)}
-    .paper-link svg {width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.65;
-      stroke-linecap:round;stroke-linejoin:round}
-    .paper .venue {margin:14px 0 0;color:var(--ink);font-size:16.5px;font-weight:600;
+    .paper-link {display:flex;align-items:center;gap:6px;width:fit-content;min-height:28px;
+      font-size:15.5px;line-height:1.6;font-weight:600;color:var(--muted)}
+    .paper-link svg {width:13px;height:16px;fill:currentColor}
+    .paper .paper-link:is(:hover,:focus-visible) {text-decoration:none;color:var(--accent)}
+    .paper .venue {margin:3px 0 0;color:var(--ink);font-size:16.5px;font-weight:600;
       font-style:italic;line-height:1.55}
-    @media(min-width:769px) and (max-width:1024px) {
-      .entry.paper {grid-template-columns:170px minmax(0,1fr);gap:18px}
-    }
-    @media(max-width:1024px),(pointer:coarse) {.paper-link {min-height:44px}}
+    @media(max-width:820px) {.paper-info h3 {font-size:20px}}
+    @media(pointer:coarse) {.paper-link {min-height:44px;margin-block:-5px}}
     @media(max-width:768px) {
-      .entry.paper {grid-template-columns:minmax(0,1fr);gap:16px}
+      .entry.paper {grid-template-columns:minmax(0,1fr);gap:12px;padding:14px}
       .paper-figure img {max-height:220px}
       .paper .authors {font-size:16px}
     }
@@ -334,8 +337,13 @@
           <div class="paper-info">
             <h3 id="codebook-title"><a href="https://doi.org/10.1609/aaai.v40i13.38041" target="_blank" rel="noopener noreferrer">Codebook-Empowered Analysis-Friendly Extreme Underwater Image Compression</a></h3>
             <p class="authors"><strong>Jianhao Wu</strong>, et al.</p>
-            <a class="paper-link" href="https://ojs.aaai.org/index.php/AAAI/article/download/38041/42003" target="_blank" rel="noopener noreferrer" aria-label="PAPER · AAAI 2026">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PAPER
+            <a class="paper-link" href="https://ojs.aaai.org/index.php/AAAI/article/download/38041/42003" target="_blank" rel="noopener noreferrer" aria-label="Paper · AAAI 2026">
+              <svg viewBox="0 0 16 20" aria-hidden="true">
+                <g id="paper-icon">
+                  <path d="M2 0h7v5a2 2 0 0 0 2 2h5v11a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2Zm8.5.4L15.6 5.5H11a.5.5 0 0 1-.5-.5Z"/>
+                  <path d="M6.9 10.9C5.8 9 5.6 6 6.8 6c1.9 0-.4 7.4-2.5 10.2-1.7 2.2-2.6-.1-.7-1.3 2.3-1.6 8.4-3.8 9.5-2 1.1 2-3.6 1.7-6.2-2Z" fill="none" stroke="var(--paper)" stroke-width="1.15" stroke-linejoin="round"/>
+                </g>
+              </svg>Paper
             </a>
             <p class="venue">AAAI <time datetime="2026">2026</time></p>
           </div>
@@ -348,8 +356,8 @@
           <div class="paper-info">
             <h3 id="hybrid-title"><a href="https://doi.org/10.1016/j.patcog.2025.112754" target="_blank" rel="noopener noreferrer">Underwater Image Compression for Human and Machine Visions with Hybrid Priors Embedding</a></h3>
             <p class="authors"><strong>Jianhao Wu</strong>, et al.</p>
-            <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0031320325014177" target="_blank" rel="noopener noreferrer" aria-label="PAPER · PR 2025">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PAPER
+            <a class="paper-link" href="https://www.sciencedirect.com/science/article/pii/S0031320325014177" target="_blank" rel="noopener noreferrer" aria-label="Paper · PR 2025">
+              <svg viewBox="0 0 16 20" aria-hidden="true"><use href="#paper-icon"/></svg>Paper
             </a>
             <p class="venue">PR <time datetime="2025">2025</time></p>
           </div>
