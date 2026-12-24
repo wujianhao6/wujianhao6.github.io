@@ -64,7 +64,7 @@
       backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 6px 24px var(--shade),inset 0 0 0 1px var(--wash)}
     .brand,nav,nav a,.tools,.tools button,h2,footer a {display:flex;align-items:center}
     .brand {font-size:17px; font-weight:670;letter-spacing:-.55px;gap:11px}
-    nav {gap:30px;font-weight:500;font-size:14px;color:var(--sub)}
+    nav {gap:26px;font-weight:500;font-size:14px;color:var(--sub)}
     nav a {min-height:40px}
     .tools {gap:5px}
     .tools button {height:40px;min-width:40px;justify-content:center;border-radius:24px;transition:background-color .18s}
@@ -185,6 +185,9 @@
     .honor-icon {display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);
       border-radius:10px;color:var(--accent);background:var(--chip)}
     .honor .award {font-size:15px;line-height:1.45;font-weight:500;color:#45404b;margin:0;text-wrap:pretty}
+    .honor .service-copy {font-weight:400;line-height:1.65}
+    .service-copy strong {font-weight:600}
+    .service-copy time {white-space:nowrap}
     .award a {color:var(--link)}
     :root[data-theme=dark] .honor .award {color:#d1d6c8}
     .interests {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;
@@ -201,7 +204,7 @@
       .about {grid-template-columns:minmax(0,1fr) 272px;gap:32px;padding:56px 0 48px}
     }
     @media(max-width:920px) {
-      nav {gap:clamp(12px,calc(10vw - 64px),26px)}
+      nav {gap:clamp(12px,calc(10vw - 69px),23px)}
       main,footer {width:min(852px,calc(100% - 64px))}
       .entry {padding:18px}
       .interests {grid-template-columns:1fr;gap:26px;padding:26px 0 50px;margin-top:22px}
@@ -209,11 +212,12 @@
       article>svg {grid-row:1/3;margin:0}
       article p {margin-top:5px}
     }
+    @media(max-width:810px) {nav>a[href="#about"] {display:none}}
+    @media(max-width:700px) {nav>a[href="#services"] {display:none}}
     @media(max-width:759px) {
       header {top:10px; margin-top:12px;width:calc(100% - 30px);padding:7px 9px 7px 16px}
       .brand {gap:7px;font-size:16px}
       nav {gap:12px}
-      nav a[href="#about"] {display:none}
       main,footer {width:min(580px,calc(100% - 48px))}
       .about {display:flex;flex-direction:column-reverse;align-items:center;gap:22px;padding:37px 0 44px}
       .about>div {width:100%}
@@ -279,6 +283,7 @@
       <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></a>
       <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
       <a href="#honors"><span lang="en">Honors</span><span lang="zh-CN">荣誉</span></a>
+      <a href="#services"><span lang="en">Services</span><span lang="zh-CN">校园活动</span></a>
       <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究方向</span></a>
       <div class="tools">
         <button type="button" id="language" aria-label="切换到中文">中文</button>
@@ -542,6 +547,27 @@
           <p class="award">
             <span lang="en">2nd Prize, The Chinese Mathematics Competitions for College Students, <time datetime="2020">2020</time>.</span>
             <span lang="zh-CN"><time datetime="2020">2020</time> 年，全国大学生数学竞赛二等奖。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+    <section id="services" aria-labelledby="services-title">
+      <h2 id="services-title"><span lang="en">Services</span><span lang="zh-CN">校园活动</span></h2>
+      <div class="entries">
+        <div class="entry honor">
+          <span class="honor-icon" aria-hidden="true">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <g transform="rotate(-22 12 12)">
+                <ellipse cx="12" cy="11" rx="10" ry="3.6"/>
+                <ellipse cx="12" cy="11" rx="6" ry="1.6" stroke-width="1.1"/>
+                <path d="M2 11v2.2c0 2.1 4.5 3.9 10 3.9s10-1.8 10-3.9V11"/>
+              </g>
+              <path d="M2 19.5h5M7 22h3"/>
+            </svg>
+          </span>
+          <p class="award service-copy">
+            <span lang="en"><strong>Varsity Ultimate Frisbee</strong> · Played for Ningbo University at <time datetime="2025">CUUA 2025</time>, <time datetime="2026">CUUA 2026</time> and other national events.</span>
+            <span lang="zh-CN"><strong>飞盘运动员</strong> · 宁波大学飞盘校队队员，曾代表学校参加 <time datetime="2025">CUUA 2025</time>、<time datetime="2026">CUUA 2026</time> 等全国赛事。</span>
           </p>
         </div>
       </div>
