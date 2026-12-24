@@ -141,6 +141,21 @@
     .entry p {margin-top:5px;font-size:16px;color:var(--sub)}
     .entry .research-line,.entry .summary {font-size:15px;line-height:1.6;text-wrap:pretty}
     .entry .period {font-size:14px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
+    .entry.paper {display:block;break-inside:avoid;border-color:color-mix(in srgb,var(--accent) 22%,var(--line));
+      background:linear-gradient(110deg,color-mix(in srgb,var(--chip) 45%,var(--wash)),var(--wash))}
+    .paper h3 {overflow-wrap:anywhere}
+    .paper .authors {margin-top:9px;text-wrap:pretty}
+    .authors strong {color:var(--ink);white-space:nowrap}
+    .paper .venue {display:flex;gap:6px 12px;align-items:baseline;flex-wrap:wrap;margin-top:8px;
+      font-size:15px;line-height:1.6;color:var(--sub)}
+    .venue .journal {color:var(--ink);font-style:italic}
+    .venue .year {background:var(--chip);border:1px solid var(--line);border-radius:7px;
+      padding:1px 8px;font-size:13px;font-weight:700;color:var(--link);white-space:nowrap}
+    .paper-links {display:flex;align-items:center;flex-wrap:wrap;gap:2px 20px;margin:11px 0 -4px;
+      font-size:15px;line-height:1.5;color:var(--link)}
+    .paper-links a {display:inline-flex;align-items:center;gap:6px;min-height:30px}
+    .paper-links svg {width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.65;
+      stroke-linecap:round;stroke-linejoin:round}
     .internship {row-gap:8px;break-inside:avoid}
     .internship .summary {grid-column:2/-1;margin-top:0;line-height:1.7}
     .advisors {display:block;margin-top:4px;text-wrap:balance}
@@ -167,6 +182,7 @@
       .about {grid-template-columns:minmax(0,1fr) 272px;gap:32px;padding:56px 0 48px}
     }
     @media(max-width:920px) {
+      nav {gap:clamp(12px,calc(10vw - 64px),26px)}
       main,footer {width:min(852px,calc(100% - 64px))}
       .entry {padding:18px}
       .interests {grid-template-columns:1fr;gap:26px;padding:26px 0 50px;margin-top:22px}
@@ -206,15 +222,25 @@
       article p {font-size:15.5px}
       .tools {gap:0}
     }
+    @media(max-width:625px) {
+      .brand span {display:none}
+      .paper-links {gap:0 16px}
+      .paper-links a {min-height:40px}
+    }
     @media(max-width:600px) {
       .portrait {--corner:26px;--rim:8px;max-width:180px}
     }
     @media(max-width:540px) {nav>a[href="#research"] {display:none}}
     @media(max-width:482px) {.brand svg {width:27px}h2::after {width:26px} main,footer {width:calc(100% - 40px)}}
-    @media(max-width:482px) {.brand span {display:none} nav {gap:10px}}
+    @media(max-width:482px) {nav {gap:8px;font-size:13px}}
+    @media(max-width:435px) {
+      header {width:calc(100% - 20px);padding-inline:12px 6px}
+      nav>a[href="#honors"] {display:none}
+    }
     @media(max-width:420px) {.profile-aside {width:min(294px,100%)} .portrait {max-width:100%}}
-    @media(max-width:360px) {nav {gap:7px;font-size:13px} nav>a[href="#honors"] {display:none} .entry {padding:12px;gap:10px}}
-    @media(max-width:310px) {nav>a[href="#education"] {display:none}}
+    @media(max-width:370px) {nav>a[href="#education"] {display:none}}
+    @media(max-width:360px) {nav {gap:7px} .entry {padding:12px;gap:10px}}
+    @media(max-width:304px) {nav>a[href="#experience"] {display:none}}
     @media(prefers-reduced-motion:reduce) {:root{scroll-behavior:auto}*{transition:none!important}}
     @media print {header,body::before,footer a {display:none}body {background:white;color:#151515}h1,h2,.topics,article p,footer {color:#151515}}
   </style>
@@ -232,6 +258,7 @@
     </a>
     <nav aria-label="Navigation">
       <a href="#about"><span lang="en">About</span><span lang="zh-CN">简介</span></a>
+      <a href="#publications"><span lang="en">Publications</span><span lang="zh-CN">论文</span></a>
       <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></a>
       <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
       <a href="#honors"><span lang="en">Honors</span><span lang="zh-CN">荣誉</span></a>
@@ -285,6 +312,43 @@
           </a>
         </div>
       </aside>
+    </section>
+    <section id="publications" aria-labelledby="publications-title">
+      <h2 id="publications-title"><span lang="en">Publications</span><span lang="zh-CN">发表论文</span></h2>
+      <div class="entries">
+        <article class="entry paper" aria-labelledby="codebook-title">
+          <h3 id="codebook-title"><a href="https://doi.org/10.1609/aaai.v40i13.38041" target="_blank" rel="noopener noreferrer">Codebook-Empowered Analysis-Friendly Extreme Underwater Image Compression</a></h3>
+          <p class="authors"><strong>Jianhao Wu</strong>, Yudong Mao, Qiuping Jiang</p>
+          <p class="venue">
+            <span class="year">AAAI <time datetime="2026">2026</time></span>
+            <span><span class="journal">Proceedings of the AAAI Conference on Artificial Intelligence</span>, 40(13), 10673–10681.</span>
+          </p>
+          <div class="paper-links">
+            <a href="https://ojs.aaai.org/index.php/AAAI/article/download/38041/42003" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>PDF
+            </a>
+            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=pP_LXQwAAAAJ&amp;citation_for_view=pP_LXQwAAAAJ:qjMakFHDy7sC" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path id="scholar-cap" d="m2 9 10-5 10 5-10 5zM6 11v6q6 4 12 0v-6m3-1v6"/></svg>Google Scholar
+            </a>
+          </div>
+        </article>
+        <article class="entry paper" aria-labelledby="hybrid-title">
+          <h3 id="hybrid-title"><a href="https://doi.org/10.1016/j.patcog.2025.112754" target="_blank" rel="noopener noreferrer">Underwater Image Compression for Human and Machine Visions with Hybrid Priors Embedding</a></h3>
+          <p class="authors"><strong>Jianhao Wu</strong>, Zhanhong Lu, Yudong Mao, Shanshan Wang, Qiuping Jiang</p>
+          <p class="venue">
+            <span class="year">PR <time datetime="2026">2026</time></span>
+            <span><span class="journal">Pattern Recognition</span>, 172, 112754.</span>
+          </p>
+          <div class="paper-links">
+            <a href="https://www.sciencedirect.com/science/article/pii/S0031320325014177" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4h7v7m-1-6L9 15m0-9H4v14h14v-5"/></svg>ScienceDirect
+            </a>
+            <a href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=zh-CN&amp;user=pP_LXQwAAAAJ&amp;citation_for_view=pP_LXQwAAAAJ:9yKSN-GCB0IC" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#scholar-cap"/></svg>Google Scholar
+            </a>
+          </div>
+        </article>
+      </div>
     </section>
     <section id="education" aria-labelledby="education-title">
       <h2 id="education-title"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></h2>
