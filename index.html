@@ -239,9 +239,11 @@
 
     /* Highlight the frame without changing the size or hit area of its links. */
     .entry {position:relative}
-    .entry,.globe-card,.portrait,.goal {
-      transition:transform .22s ease,box-shadow .25s ease,border-color .25s ease
+    .entry,.globe-card,.goal {
+      --lift:4px;
+      transition:transform .26s cubic-bezier(.22,.8,.28,1),box-shadow .26s ease,border-color .22s ease
     }
+    .portrait {transition:transform .22s ease,box-shadow .25s ease,border-color .25s ease}
     :is(.entry,.globe-card)::before {
       content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
       box-shadow:inset 0 0 0 1px var(--accent);opacity:0;transition:opacity .25s ease
@@ -265,11 +267,16 @@
       transition:color .18s ease,background-color .2s ease,border-color .22s ease,box-shadow .22s ease
     }
     @media (hover:hover) and (pointer:fine) {
+      :is(.entry,.globe-card,.goal):hover {transform:translateY(calc(0px - var(--lift)))}
+      /* Cover the gap left by the lift, so a pointer at the bottom edge stays inside. */
+      :is(.entry,.globe-card,.goal):hover::after {
+        content:"";position:absolute;inset:100% -1px auto;height:calc(var(--lift) + 1px)
+      }
       :is(.entry,.globe-card):hover {
-        box-shadow:var(--inset,inset 0 0 transparent),0 8px 30px var(--glow)
+        box-shadow:var(--inset,inset 0 0 transparent),0 12px 26px -7px var(--glow),0 3px 7px var(--shade)
       }
       :is(.entry,.globe-card):hover::before {opacity:1}
-      .entry.paper:hover {box-shadow:var(--inset),0 12px 26px var(--glow)}
+      .entry.paper:hover {box-shadow:var(--inset),0 14px 30px -6px var(--glow),0 3px 7px var(--shade)}
       .entry:hover>:is(img,.wordmark,.honor-icon) {
         border-color:color-mix(in srgb,var(--accent) 70%,var(--line));
         box-shadow:0 0 0 3px var(--shade),0 3px 10px var(--shade)
@@ -288,9 +295,6 @@
       .tools button:hover,#spin:hover,#close-qr:hover {box-shadow:0 0 0 1px var(--glow),0 3px 10px var(--shade)}
     }
     @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-      :is(.entry,.globe-card,.goal):hover {transform:translateY(-2px)}
-      /* Keep the lower edge under the pointer as the card lifts. */
-      :is(.entry,.globe-card,.goal):hover::after {content:"";position:absolute;inset:100% 0 auto;height:3px}
       .portrait:hover {transform:scale(1.01)}
       .paper:hover .paper-figure {transform:scale(1.02)}
     }
@@ -352,7 +356,12 @@
     @media(max-width:370px) {nav>a[href="#education"] {display:none}}
     @media(max-width:360px) {nav {gap:7px} .entry {padding:12px;gap:10px}}
     @media(max-width:304px) {nav>a[href="#experience"] {display:none}}
-    @media(prefers-reduced-motion:reduce) {:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+    @media(prefers-reduced-motion:reduce) {
+      :root {scroll-behavior:auto}
+      /* Keep only a short, deliberate pointer response. No automatic motion or zoom. */
+      .entry,.globe-card,.goal {--lift:2px;transition:transform .16s ease-out,box-shadow .18s ease-out}
+      *:not(.entry,.globe-card,.goal),*::before,*::after {transition:none!important}
+    }
     @media print {header,body::before,footer a,#visitors {display:none}body {background:white;color:#151515}h1,h2,.topics,article p,footer {color:#151515}}
   </style>
 </head>
