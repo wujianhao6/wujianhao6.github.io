@@ -16,6 +16,7 @@
       if(localStorage.getItem('theme') === 'dark') root.dataset.theme = 'dark';
     } catch {}
   </script>
+  <script defer src="visitor-map.js"></script>
   <style>
     /* Web font subsets of Playfair Display, Ma Shan Zheng and Lato. See font-licenses.txt. */
     @font-face {font-family:"JW Display";font-weight:700;font-style:normal;font-display:swap;src:url("display.woff2") format("woff2")}
@@ -64,7 +65,7 @@
       backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 6px 24px var(--shade),inset 0 0 0 1px var(--wash)}
     .brand,nav,nav a,.tools,.tools button,h2,footer a {display:flex;align-items:center}
     .brand {font-size:17px; font-weight:670;letter-spacing:-.55px;gap:11px}
-    nav {gap:26px;font-weight:500;font-size:14px;color:var(--sub)}
+    nav {gap:22px;font-weight:500;font-size:14px;color:var(--sub)}
     nav a {min-height:40px}
     .tools {gap:5px}
     .tools button {height:40px;min-width:40px;justify-content:center;border-radius:24px;transition:background-color .18s}
@@ -190,11 +191,44 @@
     .service-copy time {white-space:nowrap}
     .award a {color:var(--link)}
     :root[data-theme=dark] .honor .award {color:#d1d6c8}
-    .interests {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;
-      margin-top:24px;border-top:1px solid var(--line);padding:28px 0 64px}
-    article>svg {width:34px;height:34px;color:var(--accent);margin-bottom:16px}
     h3 {font-family:var(--serif);font-size:20px;letter-spacing:-.01em;line-height:1.3}
-    article p {margin-top:10px;color:var(--sub);line-height:1.72;font-size:16px;text-wrap:pretty}
+    #visitors {padding-bottom:52px}
+    .globe-card {
+      position:relative;width:min(100%,430px);margin:24px auto 0;padding:8px clamp(16px,4vw,24px) 23px;
+      border:1px solid var(--edge);border-radius:34px;background:linear-gradient(135deg,var(--glass),var(--wash));
+      box-shadow:inset 0 0 0 1px var(--wash),0 12px 36px var(--shade);
+      -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);text-align:center;
+      font-variant-numeric:tabular-nums
+    }
+    .globe-stage {position:relative;width:min(100%,340px);aspect-ratio:1;margin:auto}
+    #globe {display:block;width:100%;height:100%;border-radius:50%;cursor:grab;touch-action:pan-y pinch-zoom}
+    #globe:active {cursor:grabbing}
+    #globe:focus-visible {outline-offset:-10px}
+    #globe-tip {position:absolute;transform:translate(-50%,-100%);pointer-events:none;white-space:nowrap;
+      font-size:13px;line-height:1.4;padding:5px 10px;color:var(--ink);background:var(--paper);
+      border:1px solid var(--line);border-radius:14px;box-shadow:0 3px 13px var(--shade)}
+    #spin {position:absolute;z-index:1;top:16px;right:16px;display:grid;place-items:center;
+      width:34px;height:34px;border-radius:50%;background:var(--chip);color:var(--link)}
+    #spin:hover {color:var(--ink)}
+    #spin[aria-pressed="true"] .play,#spin[aria-pressed="false"] .pause {display:none}
+    .globe-card summary {list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      min-height:44px;gap:8px;font-weight:700;font-size:clamp(16px,4.5vw,18px);line-height:1.35}
+    .globe-card summary::-webkit-details-marker {display:none}
+    .globe-card summary svg {color:var(--sub);transition:transform .25s}
+    .globe-card summary:hover,.globe-card summary:hover svg {color:var(--accent)}
+    .globe-card details[open] summary svg {transform:rotate(180deg)}
+    .globe-note {color:var(--sub);font-size:14px;line-height:1.5;text-wrap:balance}
+    #visit-list {list-style:none;margin:8px 0 12px;padding:0;font-size:15px}
+    #visit-list li {border-top:1px solid var(--line)}
+    #visit-list button,#visit-list .unmapped {display:flex;width:100%;align-items:center;
+      justify-content:space-between;gap:14px;padding:9px 6px}
+    #visit-list button::before {content:"";border-radius:50%;width:7px;height:7px;background:var(--accent)}
+    #visit-list button:is(:hover,:focus-visible)::before {box-shadow:0 0 0 5px var(--chip)}
+    #visit-list span:last-child {color:var(--link);margin-left:auto}
+    .globe-card details .globe-note {margin:5px 0 12px;font-size:13px}
+    .globe-card details a {color:var(--link)}
+    .globe-card details a:hover {text-decoration:underline}
+    .globe-card details[open] + p {display:none}
     footer {border-top:1px solid var(--line);display:flex;justify-content:space-between;padding:22px 0 36px;font-size:14px;color:var(--sub)}
     footer a {gap:6px}
     @media(min-width:760px) {
@@ -204,16 +238,12 @@
       .about {grid-template-columns:minmax(0,1fr) 272px;gap:32px;padding:56px 0 48px}
     }
     @media(max-width:920px) {
-      nav {gap:clamp(12px,calc(10vw - 69px),23px)}
+      nav {gap:clamp(10px,calc(10vw - 73px),19px)}
       main,footer {width:min(852px,calc(100% - 64px))}
       .entry {padding:18px}
-      .interests {grid-template-columns:1fr;gap:26px;padding:26px 0 50px;margin-top:22px}
-      article {display:grid;grid-template-columns:37px auto;column-gap:15px}
-      article>svg {grid-row:1/3;margin:0}
-      article p {margin-top:5px}
     }
-    @media(max-width:810px) {nav>a[href="#about"] {display:none}}
-    @media(max-width:700px) {nav>a[href="#services"] {display:none}}
+    @media(max-width:852px) {nav>a[href="#about"] {display:none}}
+    @media(max-width:730px) {nav>a[href="#services"] {display:none}}
     @media(max-width:759px) {
       header {top:10px; margin-top:12px;width:calc(100% - 30px);padding:7px 9px 7px 16px}
       .brand {gap:7px;font-size:16px}
@@ -240,18 +270,15 @@
       .bio {font-size:16.5px; margin:18px 0 12px;line-height:1.75}
       h2 {font-size:30px;gap:12px}
       h2::after {width:38px;height:3px}
-      article {grid-template-columns:32px auto;column-gap:12px}
-      article>svg {width:28px;height:28px}
-      article p {font-size:15.5px}
       .tools {gap:0}
     }
-    @media(max-width:625px) {
+    @media(max-width:655px) {
       .brand span {display:none}
     }
     @media(max-width:600px) {
       .portrait {--corner:26px;--rim:8px;max-width:180px}
     }
-    @media(max-width:540px) {nav>a[href="#research"] {display:none}}
+    @media(max-width:575px) {nav>a[href="#visitors"] {display:none}}
     @media(max-width:482px) {.brand svg {width:27px}h2::after {width:26px} main,footer {width:calc(100% - 40px)}}
     @media(max-width:482px) {nav {gap:8px;font-size:13px}}
     @media(max-width:435px) {
@@ -263,7 +290,7 @@
     @media(max-width:360px) {nav {gap:7px} .entry {padding:12px;gap:10px}}
     @media(max-width:304px) {nav>a[href="#experience"] {display:none}}
     @media(prefers-reduced-motion:reduce) {:root{scroll-behavior:auto}*{transition:none!important}}
-    @media print {header,body::before,footer a {display:none}body {background:white;color:#151515}h1,h2,.topics,article p,footer {color:#151515}}
+    @media print {header,body::before,footer a,#visitors {display:none}body {background:white;color:#151515}h1,h2,.topics,article p,footer {color:#151515}}
   </style>
 </head>
 <body>
@@ -284,7 +311,7 @@
       <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
       <a href="#honors"><span lang="en">Honors</span><span lang="zh-CN">荣誉</span></a>
       <a href="#services"><span lang="en">Services</span><span lang="zh-CN">校园活动</span></a>
-      <a href="#research"><span lang="en">Research</span><span lang="zh-CN">研究方向</span></a>
+      <a href="#visitors"><span lang="en">Visitor Map</span><span lang="zh-CN">访客地图</span></a>
       <div class="tools">
         <button type="button" id="language" aria-label="切换到中文">中文</button>
         <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
@@ -585,28 +612,37 @@
         </div>
       </div>
     </section>
-    <section id="research" aria-labelledby="research-title">
-      <h2 id="research-title"><span lang="en">Research Interests</span><span lang="zh-CN">研究方向</span></h2>
-      <div class="interests">
-        <article>
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="21" cy="6" r="3.3"/><path d="m8 18 4-6 7-1 5 7 6 1m-11-8-4 11 7 3 3 7m-10-10-4 8-6 1"/></svg>
-          <h3 lang="en">Humanoid Robotics</h3><h3 lang="zh-CN">人形机器人</h3>
-          <p lang="en">How do shifts in weight and foot placement help a robot stay upright as it walks?</p>
-          <p lang="zh-CN">行走时，机器人如何通过转移重心和调整落脚点来保持平衡？</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="10" r="3.5"/><circle cx="27" cy="26" r="3.5"/><path d="M13 10h11c5 0 7 4 7 8m-4-3 4 4 4-4M23 26H12c-5 0-7-4-7-8m4 3-4-4-4 4"/></svg>
-          <h3 lang="en">Reinforcement Learning</h3><h3 lang="zh-CN">强化学习</h3>
-          <p lang="en">What feedback helps a robot learn a movement and adapt it to new conditions?</p>
-          <p lang="zh-CN">什么样的反馈能帮助机器人学会一个动作，并在新环境中灵活运用？</p>
-        </article>
-        <article>
-          <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M31 11c0 5-7 12-7 12s-7-7-7-12a7 7 0 0 1 14 0Z"/><circle cx="24" cy="11" r="2.3"/><circle cx="7" cy="28" r="3"/><path d="M10 28h12q4 0 4-3M8 21v-5q0-3 4-3" stroke-dasharray="2 4"/></svg>
-          <h3 lang="en">Robot Navigation</h3><h3 lang="zh-CN">机器人导航</h3>
-          <p lang="en">How can a robot use visual cues to choose a route and correct its course along the way?</p>
-          <p lang="zh-CN">机器人如何利用视觉线索选择路线，并在前进时及时修正方向？</p>
-        </article>
+    <section id="visitors" aria-labelledby="visitors-title">
+      <h2 id="visitors-title"><span lang="en">Visitor Map</span><span lang="zh-CN">访客地图</span></h2>
+      <div class="globe-card" id="visitor-card" hidden>
+        <button id="spin" type="button" aria-label="Auto-rotate" aria-pressed="false">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M4 2.5h3v11H4zm5 0h3v11H9z"/>
+            <path class="play" d="M4 2l10 6-10 6z"/>
+          </svg>
+        </button>
+        <div class="globe-stage">
+          <canvas id="globe" width="680" height="680" tabindex="0" aria-label="Visitor globe" aria-describedby="globe-help"></canvas>
+          <span id="globe-tip" hidden></span>
+        </div>
+        <details id="visit-details">
+          <summary>
+            <span id="visit-count" aria-live="polite"><span lang="en">Visits by continent</span><span lang="zh-CN">各洲访问量</span></span>
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>
+          </summary>
+          <ul id="visit-list"></ul>
+          <p class="globe-note">
+            <span lang="en">Continents are estimated from browser time zones. Repeat visits within 30 minutes count once.</span>
+            <span lang="zh-CN">根据浏览器时区估算所在大洲，同一浏览器 30 分钟内的访问只计一次。</span>
+            <a href="https://countapi.mileshilliard.com/" rel="noopener noreferrer" target="_blank">Count API</a>
+          </p>
+        </details>
+        <p class="globe-note" id="globe-help">
+          <span lang="en">Drag or use the arrow keys to rotate</span>
+          <span lang="zh-CN">拖动地球或使用方向键旋转</span>
+        </p>
       </div>
+      <noscript><p class="globe-note"><span lang="en">Enable JavaScript to view the map.</span><span lang="zh-CN">开启 JavaScript 即可查看地图。</span></p></noscript>
     </section>
   </main>
   <footer>
