@@ -183,13 +183,13 @@
       .paper-figure img {max-height:220px}
       .paper .authors {font-size:16px}
     }
-    .internship {row-gap:8px;break-inside:avoid}
-    .internship .summary {grid-column:2/-1;margin-top:0;line-height:1.7}
+    .experience-entry {row-gap:8px;break-inside:avoid}
+    .experience-entry .summary {grid-column:2/-1;margin-top:0;line-height:1.7}
     .advisors {display:block;margin-top:4px;text-wrap:balance}
     .advisors .advisor {white-space:nowrap}
     .advisors a {color:var(--link)}
-    .internship .role {color:var(--ink)}
-    .internship .wordmark {padding:4px}
+    .experience-entry .role {color:var(--ink)}
+    .experience-entry .wordmark {padding:4px}
     .entry.honor {grid-template-columns:38px minmax(0,1fr);align-items:center;gap:14px;padding-block:12px}
     .honor-icon {display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);
       border-radius:10px;color:var(--accent);background:var(--chip)}
@@ -335,8 +335,8 @@
       .entry .period {grid-column:2}
       .entry h3 {font-size:20px}
       .entry p {font-size:15px;margin-top:4px}
-      .internship .summary {grid-column:1/-1;margin-top:6px}
-      .internship .wordmark {padding:3px}
+      .experience-entry .summary {grid-column:1/-1;margin-top:6px}
+      .experience-entry .wordmark {padding:3px}
       .entry.honor {gap:12px}
       .bio {font-size:16.5px; margin:18px 0 12px;line-height:1.75}
       h2 {font-size:30px;gap:12px}
@@ -384,7 +384,7 @@
       <a href="#about"><span lang="en">About</span><span lang="zh-CN">简介</span></a>
       <a href="#publications"><span lang="en">Publications</span><span lang="zh-CN">论文</span></a>
       <a href="#education"><span lang="en">Education</span><span lang="zh-CN">教育经历</span></a>
-      <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></a>
+      <a href="#experience"><span lang="en">Experience</span><span lang="zh-CN">工作与实习</span></a>
       <a href="#honors"><span lang="en">Honors</span><span lang="zh-CN">荣誉</span></a>
       <a href="#services"><span lang="en">Services</span><span lang="zh-CN">校园活动</span></a>
       <a href="#visitors"><span lang="en">Visitor Map</span><span lang="zh-CN">访客地图</span></a>
@@ -518,9 +518,24 @@
       </div>
     </section>
     <section id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title"><span lang="en">Experience</span><span lang="zh-CN">实习经历</span></h2>
+      <h2 id="experience-title"><span lang="en">Experience</span><span lang="zh-CN">工作与实习</span></h2>
       <div class="entries">
-        <div class="entry internship">
+        <div class="entry experience-entry">
+          <img src="noetix.png" width="1495" height="1335" alt="">
+          <div>
+            <h3><a href="https://www.noetixrobotics.com/"><span lang="en">Noetix Robotics</span><span lang="zh-CN">松延动力</span></a></h3>
+            <p class="role"><span lang="en">Algorithm Engineer, Perception and Reinforcement Learning</span><span lang="zh-CN">感知强化学习算法工程师</span></p>
+          </div>
+          <span class="period">
+            <time datetime="2026-06"><span lang="en">Jun 2026</span><span lang="zh-CN">2026 年 6 月</span></time> –
+            <span lang="en">Present</span><span lang="zh-CN">至今</span>
+          </span>
+          <p class="summary">
+            <span lang="en">Developing perception-guided loco-manipulation policies for humanoid robots to carry boxes, climb over them, and walk up and down stairs.</span>
+            <span lang="zh-CN">研究感知驱动的人形机器人移动操作策略，涵盖搬运箱子、翻越箱体和上下楼梯等任务。</span>
+          </p>
+        </div>
+        <div class="entry experience-entry">
           <img src="fudan.png" width="236" height="236" alt="">
           <div>
             <h3><a href="https://istbi.fudan.edu.cn/"><span lang="en" title="Institute of Science and Technology for Brain-Inspired Intelligence, Fudan University">ISTBI, Fudan University</span><span lang="zh-CN">复旦大学类脑智能科学与技术研究院</span></a></h3>
@@ -538,7 +553,7 @@
             </span>
           </p>
         </div>
-        <div class="entry internship">
+        <div class="entry experience-entry">
           <svg class="wordmark" viewBox="0 0 700 265.1" fill="#fe3b1f" aria-hidden="true">
             <rect x="222.7" width="21.2" height="185.6"/>
             <rect x="265.1" y="79.5" width="21.2" height="185.6"/>
@@ -564,7 +579,7 @@
             </span>
           </p>
         </div>
-        <div class="entry internship">
+        <div class="entry experience-entry">
           <img src="nimte.png" width="400" height="400" alt="">
           <div>
             <h3><a href="https://www.nimte.ac.cn/"><span lang="en" title="Ningbo Institute of Materials Technology &amp; Engineering, Chinese Academy of Sciences">NIMTE, Chinese Academy of Sciences</span><span lang="zh-CN">中国科学院宁波材料技术与工程研究所</span></a></h3>
@@ -829,6 +844,7 @@
     }
   </script>
   <!--
+  Noetix Robotics logo from https://www.noetixrobotics.com/assets/favicon-CGvop1bs.ico
   Organization logos from https://www.nullmax.ai/ and https://www.nimte.ac.cn/images/v3.favicon.png
   University emblem source: https://github.com/xioajiumi/Chinese_Universities/tree/e088fddc329a6f0148ca72fd3b4d0fe069f13e3a
   The university emblems identify their respective institutions.
