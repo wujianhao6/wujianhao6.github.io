@@ -151,14 +151,13 @@
     .entry p {margin-top:5px;font-size:16px;color:var(--sub)}
     .entry .research-line,.entry .summary {font-size:15px;line-height:1.6;text-wrap:pretty}
     .entry .period {font-size:14px;line-height:1.7;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .entry.news-panel {grid-template-columns:1fr;gap:0;margin:18px 0 50px;padding:4px 20px;break-inside:avoid}
+    .news-panel {display:grid;grid-template-columns:1fr;gap:0;margin:18px 0 50px;padding:4px 20px;
+      background:var(--wash);border:1px solid var(--line);border-radius:16px;break-inside:avoid}
     .news-item {display:grid;grid-template-columns:72px minmax(0,1fr);align-items:baseline;gap:18px;
       padding:10px 0;font-size:17px;line-height:1.55;text-wrap:pretty}
     .news-item + .news-item {border-top:1px solid var(--line)}
     .news-item time {font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums;white-space:nowrap}
     .news-item strong {color:var(--link)}
-    .news-panel .news-item:hover {text-decoration:none}
-    .news-item:is(:hover,:focus-visible) strong {text-decoration:underline;text-underline-offset:4px}
     #publications .entries {margin-top:18px;gap:12px}
     .entry.paper {grid-template-columns:190px minmax(0,1fr);
       align-items:center;gap:18px;padding:13px 17px;
@@ -346,7 +345,7 @@
       .entry .period {grid-column:2}
       .entry h3 {font-size:20px}
       .entry p {font-size:15px;margin-top:4px}
-      .entry.news-panel {margin-bottom:42px;padding:4px 14px}
+      .news-panel {margin-bottom:42px;padding:4px 14px}
       .news-item {grid-template-columns:60px minmax(0,1fr);gap:10px;font-size:16px}
       .experience-entry .summary {grid-column:1/-1;margin-top:6px}
       .experience-entry .wordmark {padding:3px}
@@ -462,22 +461,22 @@
     </section>
     <section id="news" aria-labelledby="news-title">
       <h2 id="news-title"><span lang="en">News</span><span lang="zh-CN">最新动态</span></h2>
-      <div class="entry news-panel">
-        <a class="news-item" href="#honors">
+      <div class="news-panel">
+        <div class="news-item">
           <time datetime="2026-09">2026/09</time>
           <span lang="en">Won <strong>third prize</strong> in the Gripper Track at Tsinghua’s 3rd Embodied Intelligence Challenge!&nbsp;<span aria-hidden="true">🏆</span></span>
           <span lang="zh-CN">获得清华大学第三届具身智能挑战赛（THUEI）夹爪赛道<strong>三等奖</strong>！<span aria-hidden="true">🏆</span></span>
-        </a>
-        <a class="news-item" href="#publications">
+        </div>
+        <div class="news-item">
           <time datetime="2026-01">2026/01</time>
           <span lang="en"><strong>VQ-UIC</strong> accepted to <strong>AAAI 2026</strong>!&nbsp;<span aria-hidden="true">🎉</span></span>
           <span lang="zh-CN"><strong>VQ-UIC</strong> 被 <strong>AAAI 2026</strong> 录用！<span aria-hidden="true">🎉</span></span>
-        </a>
-        <a class="news-item" href="#hpe-uic">
+        </div>
+        <div class="news-item">
           <time datetime="2025-11">2025/11</time>
           <span lang="en"><strong>HPE-UIC</strong> accepted to <strong>Pattern Recognition</strong>!&nbsp;<span aria-hidden="true">🎉</span></span>
           <span lang="zh-CN"><strong>HPE-UIC</strong> 被 <strong>Pattern Recognition</strong> 录用！<span aria-hidden="true">🎉</span></span>
-        </a>
+        </div>
       </div>
     </section>
     <section id="publications" aria-labelledby="publications-title">
@@ -507,7 +506,7 @@
             <p class="venue">AAAI <time datetime="2026">2026</time></p>
           </div>
         </article>
-        <article class="entry paper" aria-labelledby="hybrid-title" id="hpe-uic">
+        <article class="entry paper" aria-labelledby="hybrid-title">
           <a class="paper-figure" href="pr-framework.jpg" target="_blank" rel="noopener noreferrer">
             <img src="pr-thumbnail.jpg" width="753" height="251" loading="lazy" decoding="async"
                  alt="Hybrid priors network with parallel encoders, a feature compressor and parallel decoders. Open the full-size PR 2025 architecture diagram.">
